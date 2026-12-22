@@ -18,6 +18,7 @@ const aes=(k,v,d)=>crypto.subtle.decrypt({name:'AES-GCM',iv:B(v)},k,B(d));
 async function show(raw){
   const t=new TextDecoder().decode(await aes(await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),iv,D));
   try{localStorage.setItem('k',btoa(String.fromCharCode(...new Uint8Array(raw))))}catch(e){}
+  if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r,{once:true}));
   document.open();document.write(t.replace('<!--mf-->',mf));document.close();
 }
 async function open_(code){
